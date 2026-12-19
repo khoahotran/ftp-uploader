@@ -1,0 +1,22 @@
+[package]
+name = "ftp-uploader"
+version = "0.1.0"
+edition = "2021"
+description = "Upload files to a plain-FTP server, configured by environment variables or .env, optionally through a SOCKS5 or HTTP proxy"
+publish = false
+
+[lib]
+name = "ftp_uploader"
+path = "src/lib.rs"
+
+[[bin]]
+name = "ftp-upload"
+path = "src/main.rs"
+
+[dependencies]
+glob = "0.3"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
